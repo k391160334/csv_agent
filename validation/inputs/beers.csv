@@ -1,0 +1,101 @@
+index,id,beer_name,style,ounces,abv,ibu,brewery_id,brewery_name,city,state
+17,2170,Cherried Away,Cider,12.0 oz.,0.06,N/A,154,2 Towns Ciderhouse,Corvallis,OR
+18,2169,Rhubarbarian,Cider,12.0 oz. Alumi-Tek,0.06,N/A,154,2 Towns Ciderhouse,Corvallis,OR
+28,800,21st Amendment Watermelon Wheat Beer (2006),Fruit / Vegetable Beer,12.0 oz.,0.049,17,368,21st Amendment Brewery,San Francisco,CA
+29,799,21st Amendment IPA (2006),American IPA,12.0 oz.,0.07,70,368,21st Amendment Brewery,San Francisco,CA
+56,2217,Honey Kolsch,Kölsch,16.0 ounce,0.046%,15,27,450 North Brewing Company,Columbus,IN
+57,2216,Copperhead Amber,Belgian Dark Ale,16.0 oz,0.052000000000000005%,18,27,450 North Brewing Company,Columbus,IN
+67,514,Abita Amber,American Amber / Red Lager,12.0 oz.,0.045,17,533,Abita Brewing Company,Abita Springs,LA
+83,1594,Maylani's Coconut Stout,American Stout,16.0 ounce,0.053,35,367,Airways Brewing Company,Kent,WA
+87,2402,Klickitat Pale Ale,American Pale Ale (APA),12.0 oz. Alumi-Tek,0.053,36,117,Alameda Brewing,Portland,OR
+96,837,Desolation IPA,American IPA,16.0 ounce,0.062,43,401,Amnesia Brewing Company,Washougal,WA
+163,2546,Perzik Saison,Saison / Farmhouse Ale,12.0 oz.,0.064,N/A,37,Avery Brewing Company,Boulder,CO
+185,1401,Ballast Point Pale Ale,Kölsch,12.0 OZ.,0.052000000000000005%,23,34,Ballast Point Brewing Company,San Diego,CA
+191,1643,Banner American Ale,American Amber / Red Ale,12.0 ounce,0.035,45,318,Banner Beer Company,Williamsburg,MA
+195,2404,Hop in the ‘Pool Helles,American Pilsner,12.0 oz. Alumi-Tek,0.049%,22,116,Base Camp Brewing Co.,Portland,OR
+219,2325,Smitten,Rye Beer,16.0 oz.,0.06%,N/A,76,Bell's Brewery,Kalamazoo,MI
+224,2558,Moar,English India Pale Ale (IPA),12.0 oz.,0.044,44,53,Bent Brewstillery,Roseville,MN
+264,34,Moose Drool Brown Ale (2009),American Brown Ale,12.0 oz.,0.051%,26,336,Big Sky Brewing Company,Missoula,MT
+268,1256,Forest Fire Imperial Smoked Rye,Rye Beer,16.0 ounce,0.099%,85,444,Big Wood Brewery,Vadnais Heights,MN
+311,1547,Full Nelson Pale Ale,American Pale Ale (APA),12.0 ounce,0.059,60,382,Blue Mountain Brewery,Afton VA,
+350,997,Awry Rye Pale Ale,American Pale Ale (APA),12.0 ounce,0.058,N/A,107,Bonfire Brewing Company,Eagle,CO
+362,1281,Samuel Adams Octoberfest,Märzen / Oktoberfest,12.0 oz,0.053,15,300,Boston Beer Company,Boston,MA
+365,1395,Hazed & Infused,American Pale Ale (APA),12.0 oz.,0.049,35,417,Boulder Beer Company,Boulder,CO
+366,808,Hoopla Pale Ale,American Pale Ale (APA),12.0 ounce,0.057,35,417,Boulder Beer Company,Boulder,CO
+374,1289,Bozone HopZone IPA,American IPA,12.0 ounce,0.07,80,219,Bozeman Brewing Company,Bozeman,MT
+439,1031,Plow Horse Belgian Style Imperial Stout,American Double / Imperial Stout,16.0 oz,0.095,N/A,10,Brewery Vivant,Grand Rapids,MI
+479,2478,Pale Alement,American Pale Ale (APA),12.0 oz,0.055,40,24,Burn 'Em Brewing,Michigan City,IN
+524,867,THP Dark (2006),English Dark Mild Ale,12.0 oz.,,N/A,497,Cans Bar and Canteen,Charlotte,NC
+527,2066,Fisherman's IPA,American IPA,12.0 oz,0.055%,64,230,Cape Ann Brewing Company,Gloucester,MA
+557,1742,White Zombie Ale,Witbier,12.0 oz.,0.047,N/A,331,Catawba Brewing Company,Morganton,NC
+627,657,Summer of Lager,Munich Helles Lager,12.0 oz.,0.062%,N/A,145,Cisco Brewers,Nantucket,MA
+640,2061,Big Blue Van,Fruit / Vegetable Beer,16.0 OZ.,0.058,N/A,232,College Street Brewhouse and Pub,Lake Havasu City,AZ
+667,1804,Mjöllnir,Herbed / Spiced Beer,12.0 oz,0.066,N/A,212,Crow Peak Brewing Company,Spearfish,SD
+669,1301,Easy Livin' Summer Ale,American Blonde Ale,12.0 oz,0.045,N/A,212,Crow Peak Brewing Company,Spearfish,SD
+673,1057,South Ridge Amber Ale,American Amber / Red Ale,16.0 oz.,0.06%,31,472,Crystal Springs Brewing Company,Boulder,CO
+674,681,Summertime Ale,Kölsch,16.0 oz,0.052,23,472,Crystal Springs Brewing Company,Boulder,CO
+754,1039,Underachiever,American Adjunct Lager,16.0 ounce,0.05%,N/A,473,Engine House 9,Tacoma,WA
+761,2604,Blonde Czich,American Blonde Ale,16.0 ounce,0.049%,23,26,Evil Czech Brewery,Mishawaka,IN
+781,1451,Moirai India Pale Ale,American IPA,16.0 ounce,0.07%,70,405,Fate Brewing Company,Boulder,CO
+846,1873,Block Party Robust Porter,American Porter,12.0 ounce,0.057,40,287,Four Corners Brewing Company,Dallas,TX
+898,1399,Heal the Bay IPA,American IPA,16.0 oz,0.068,65,240,Golden Road Brewing,Los Angeles CA,
+945,440,Great Crescent Dark Lager,Euro Dark Lager,16.0 oz,0.057,23,165,Great Crescent Brewery,Aurora,IN
+1023,1379,Harpoon IPA,American IPA,12.0 ounce,0.059,42,234,Harpoon Brewery,Boston,MA
+1028,610,UFO White,American Pale Wheat Ale,12.0 oz.,0.048,10,234,Harpoon Brewery,Boston,MA
+1079,2397,Nonstop Hef Hop,American Pale Wheat Ale,16.0 ounce,0.039%,20,80,Hopworks Urban Brewery,Portland,OR
+1142,467,Joseph James American Lager,American Adjunct Lager,12.0 oz,0.052,15,233,Joseph James Brewing Company,Henderson,NV
+1157,1348,KelSo Pilsner,Czech Pilsener,12.0 ounce,0.055,23,342,KelSo Beer Company,Brooklyn NY,
+1193,2493,I.P. Eh!,American IPA,12.0 ounce,0.068%,N/A,59,Latitude 42 Brewing Company,Portage,MI
+1196,2108,Laughing Dog Cream Ale,Cream Ale,12.0 oz,0.05,12,218,Laughing Dog Brewing Company,Ponderay,ID
+1197,1397,Two-One Niner,American Pilsner,12.0 ounce,0.048,9,218,Laughing Dog Brewing Company,Ponderay,ID
+1222,574,Blackbeary Wheat,Fruit / Vegetable Beer,12.0 OZ.,0.04,8,268,Long Trail Brewing Company,Bridgewater Corners,VT
+1223,573,Long Trail Ale (1),Altbier,12.0 ounce,0.046,30,268,Long Trail Brewing Company,Bridgewater Corners,VT
+1256,511,High Country Pilsner (Current),German Pilsener,12.0 oz.,0.042,N/A,534,Mammoth Brewing Company,Mammoth Lakes,CA
+1266,1356,Monk from the 'Yunk,Tripel,12.0 oz,0.09,30,356,Manayunk Brewing Company,Philadelphia,PA
+1273,1670,Manzanita Pale Ale,American Pale Ale (APA),12.0 OZ.,0.066,44,346,Manzanita Brewing Company,Santee,CA
+1284,2120,The Imperial Texan,American Double / Imperial IPA,16.0 OZ.,0.08%,N/A,161,Martin House Brewing Company,Fort Worth,TX
+1309,435,Flyin' HI.P.Hay,American IPA,12.0 OZ.,0.068,68,375,Maui Brewing Company,Lahaina,HI
+1327,1507,Gator Tail Brown Ale,American Brown Ale,12.0 ounce,0.053,30,393,Miami Brewing Company,Miami,FL
+1338,2666,Jucundus,Wheat Ale,16.0 ounce,0.06,24,3,Mike Hess Brewing Company,San Diego,CA
+1358,932,Booyah Farmhouse Ale,Saison / Farmhouse Ale,16.0 oz,0.065%,20,284,Milwaukee Brewing Company,Milwaukee,WI
+1363,2359,Huber Bock (2014),Bock,16.0 ounce,0.054000000000000006%,N/A,134,Minhas Craft Brewery,Monroe,WI
+1391,1494,Fortunate Islands,American Pale Wheat Ale,16.0 ounce,0.047,46,209,Modern Times Beer,San Diego,CA
+1403,1051,Black Bear Dark Lager,Schwarzbier,12.0 oz.,0.046%,24,326,Morgan Street Brewery,Saint Louis,MO
+1454,748,Fat Tire Amber Ale (2011),American Amber / Red Ale,12.0 oz.,0.052,18,82,New Belgium Brewing Company,Fort Collins,CO
+1455,578,Shift,American Pale Lager,16.0 oz,0.05,29,82,New Belgium Brewing Company,Fort Collins,CO
+1457,563,Fat Tire Amber Ale,American Amber / Red Ale,16.0 oz.,0.052,18,82,New Belgium Brewing Company,Fort Collins,CO
+1475,486,Hopitoulas IPA,American IPA,16.0 oz.,0.065%,N/A,174,New Orleans Lager & Ale Brewing ...,New Orleans,LA
+1495,2691,Maggie's Leap,Milk / Sweet Stout,16.0 oz,0.049%,26,0,NorthGate Brewing,Minneapolis,MN
+1659,2559,Blood of the Unicorn,American Amber / Red Ale,16.0 oz.,0.065,N/A,52,Pipeworks Brewing Company,Chicago,IL
+1669,64,Liquid Amber Ale,American Amber / Red Ale,12.0 oz.,,N/A,548,Prescott Brewing Company,Prescott,AZ
+1687,1290,The Sword Iron Swan Ale,English Pale Ale,12.0 oz.,0.059,N/A,128,Real Ale Brewing Company,Blanco,TX
+1721,2576,Fist City,American Pale Ale (APA),12.0 ounce,0.055,40,44,Revolution Brewing Company,Chicago,IL
+1725,417,Oktoberfest Revolution,Märzen / Oktoberfest,12.0 oz.,0.057%,25,44,Revolution Brewing Company,Chicago,IL
+1784,1867,Saint Archer IPA,American IPA,12.0 oz.,0.068%,66,288,Saint Archer Brewery,San Diego,CA
+1785,1865,Saint Archer Pale Ale,American Pale Ale (APA),12.0 oz.,0.052000000000000005%,40,288,Saint Archer Brewery,San Diego,CA
+1789,2063,Count Hopula (Vault Series),American Double / Imperial IPA,16.0 oz,0.091%,99,30,SanTan Brewing Company,Chandler,AZ
+1791,1934,SunSpot Golden Ale,American Blonde Ale,12.0 ounce,0.05%,15,30,SanTan Brewing Company,Chandler,AZ
+1817,217,Happy Camper IPA,American IPA,12.0 oz.,0.066,N/A,392,Santa Fe Brewing Company,Santa Fe,NM
+1853,400,Sierra Nevada Pale Ale,American Pale Ale (APA),12.0 oz. Alumi-Tek,0.055999999999999994%,37,83,Sierra Nevada Brewing Company,Chico,CA
+1863,1962,Sensi Harvest,American Pale Ale (APA),12.0 oz.,0.047,50,46,Sixpoint Craft Ales,Brooklyn,NY
+1879,424,Sweet Action (2011),Cream Ale,16.0 oz.,0.052,34,46,Sixpoint Craft Ales,Brooklyn,NY
+1919,406,Snake River Lager,Vienna Lager,12.0 oz,0.05,18,191,Snake River Brewing Company,Jackson,WY
+1949,2297,Devil's Harvest Extra Pale Ale,American Pale Ale (APA),12.0 oz.,0.058,60,133,Southern Prohibition Brewing Com...,Hattiesburg,MS
+1961,1010,Old Potentate,Old Ale,12.0 oz,0.072,40,118,Southern Star Brewing Company,Conroe,TX
+1966,46,Buried Hatchet Stout,Foreign / Export Stout,12.0 oz,0.083,50,118,Southern Star Brewing Company,Conroe,TX
+2108,1063,Vanilla Bean Buffalo Sweat,Oatmeal Stout,16.0 oz,0.05,20,45,Tallgrass Brewing Company,Manhattan,KS
+2109,1017,Ethos IPA,American IPA,16.0 oz,0.068%,110,45,Tallgrass Brewing Company,Manhattan,KS
+2162,1749,Just IPA,American IPA,12.0 ounce,0.046,45,328,The Just Beer Project,Burlington,VT
+2216,2203,Sunshine Pils,American Pilsner,12.0 oz.,0.045,45,97,Tröegs Brewing Company,Hershey,PA
+2219,433,Greenville Pale Ale,American Pale Ale (APA),12.0 oz.,0.055%,52,539,Twin Lakes Brewing Company,Greenville,DE
+2252,2310,PUNK'N,Pumpkin Ale,12.0 OZ.,0.05,10,159,Uinta Brewing Company,Salt Lake City,UT
+2253,2100,Yard Sale Winter Lager,American Amber / Red Lager,12.0 oz,0.04,22,159,Uinta Brewing Company,Salt Lake City,UT
+2273,2506,Old Pro,Gose,12.0 OZ.,0.042%,10,71,Union Craft Brewing,Baltimore,MD
+2275,582,Balt Altbier,Altbier,12.0 oz.,0.06,N/A,71,Union Craft Brewing,Baltimore,MD
+2296,79,Upslope India Pale Ale,American IPA,12.0 ounce,0.072,N/A,51,Upslope Brewing Company,Boulder,CO
+2308,2244,Ginger Peach,Cider,16.0 oz.,0.069,N/A,185,Vander Mill Ciders,Spring Lake,MI
+2325,1030,Country Pale Ale,English Pale Ale,12.0 ounce,0.051%,17,295,Wachusett Brewing Company,Westminster,MA
+2365,740,Hop Slayer Double IPA (2011),American Double / Imperial IPA,12.0 oz,0.082,100,361,Wild Onion Brewing Company,Lake Barrington IL,
+2371,2253,Blonde Hunny,Belgian Pale Ale,12.0 oz,0.068%,21,181,Wild Wolf Brewing Company,Nellysford VA,
+2384,2147,#003 Brown & Robust Porter,American Porter,12.0 oz.,0.052,N/A,211,Wisconsin Brewing Company,Verona,WI
+2401,1511,Worthy Pale,American Pale Ale (APA),12.0 oz,0.06,50,199,Worthy Brewing Company,Bend,OR

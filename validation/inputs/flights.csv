@@ -1,0 +1,101 @@
+tuple_id,src,flight,sched_dep_time,act_dep_time,sched_arr_time,act_arr_time
+47,aa,AA-3786-IAH-ORD,4:00 p.m.,4:12 p.m.,6:40 p.m.,6:15 p.m.
+71,helloflight,AA-1886-BOS-MIA,,10:54 a.m.,,1:36 p.m.
+72,helloflight,CO-62-IAH-EWR,2:30 p.m.,,7:03 p.m.,
+91,helloflight,UA-248-PHX-ORD,,1:43 p.m.,,5:24 p.m.
+120,helloflight,AA-649-ORD-SNA,,1:41 p.m.,,3:29 p.m.
+163,boston,CO-1614-LAX-IAH,,12:58 a.m.,,5:23 a.m.
+180,boston,CO-1088-CLE-IAH,,9:01 a.m.,,10:47 a.m.
+190,boston,AA-2050-ORD-MIA,10:40 a.m.,11:06 a.m.,2:45 p.m.,2:37 p.m.
+249,boston,AA-59-JFK-SFO,7:10 a.m.,7:40 a.m.,10:45 a.m.,11:00 a.m.
+265,weather,CO-1090-BOS-IAH,9:45 a.m.,,1:16 p.m.,
+292,weather,CO-1193-EWR-MCO,9:15 a.m.,,12:18 p.m.,
+330,weather,CO-50-CLE-EWR,2:55 p.m.,,4:49 p.m.,
+343,airtravelcenter,AA-1733-ORD-PHX,,7:59 p.m.,,10:31 p.m.
+346,airtravelcenter,AA-1544-SAN-ORD,,11:41 a.m.,,4:54 p.m.
+362,airtravelcenter,AA-446-DFW-PHL,,12:13 p.m.,,4:08 p.m.
+367,airtravelcenter,CO-1088-CLE-IAH,8:40 a.m.,,10:54 a.m.,
+372,airtravelcenter,AA-4344-ORD-DTW,,12:14 p.m.,,1:55 p.m.
+397,airtravelcenter,UA-664-ORD-PHL,,1:48 p.m.,,4:20 p.m.
+406,airtravelcenter,UA-3373-IAD-PHL,,8:37 a.m.,,9:13 a.m.
+440,flightview,AA-518-MIA-JFK,6:40 a.m.,6:54 a.m.,9:25 a.m.,9:28 a.m.
+482,flightview,AA-4307-ORD-DTW,6:45 p.m.,6:56 p.m.,9:10 p.m.,8:43 p.m.
+486,flightview,AA-3842-MSP-ORD,6:00 a.m.,6:57 a.m.,7:30 a.m.,7:51 a.m.
+509,flightview,CO-4888-IAH-DAL,5:30 p.m.,,6:40 p.m.,
+516,flightview,AA-3804-PHL-ORD,2:35 p.m.,2:44 p.m.,4:05 p.m.,3:36 p.m.
+522,flightview,AA-789-ORD-DEN,1:05 p.m.,1:20 p.m.,2:35 p.m.,3:01 p.m.
+590,flightstats,UA-2906-PHL-MCO,3:50 p.m.,4:28 p.m.,6:23 p.m.,6:38 p.m.
+620,flightstats,AA-415-BOS-ORD,8:35 a.m.,8:56 a.m.,10:40 a.m.,10:16 a.m.
+622,flightstats,AA-3786-IAH-ORD,4:00 p.m.,4:12 p.m.,6:40 p.m.,6:15 p.m.
+631,panynj,CO-1586-IAH-MCO,,7:42 p.m.,,10:29 p.m.
+711,panynj,AA-4277-CVG-JFK,12:10 p.m.,12:11 p.m.,2:15 p.m.,1:43 p.m.
+769,flightexplorer,AA-1886-BOS-MIA,,10:55 a.m.,,1:36 p.m.
+800,dfw,AA-2312-DFW-DTW,8:25 p.m.,,,
+801,dfw,AA-446-DFW-PHL,11:50 a.m.,,,
+829,flights,UA-3515-IAD-MSP,,8:12 a.m.,,9:56 a.m.
+854,flights,AA-1434-DFW-MCO,7:15 a.m.,7:21 a.m.,10:35 a.m.,10:36 a.m.
+885,flights,UA-2704-DTW-PHX,,11:15 a.m.,,2:00 p.m.
+889,flights,UA-1500-IAH-GUA,,9:16 a.m.,,11:45 a.m.
+890,flights,AA-3804-PHL-ORD,2:35 p.m.,2:44 p.m.,4:05 p.m.,3:43 p.m.
+892,flights,AA-2268-PHX-ORD,7:15 a.m.,7:22 a.m.,11:35 a.m.,11:06 a.m.
+923,flightarrival,AA-1664-MIA-ATL,10:15 a.m.,10:19 a.m.,12:10 p.m.,11:50 a.m.
+931,flightarrival,AA-4307-ORD-DTW,6:45 p.m.,6:55 p.m.,9:10 p.m.,8:53 p.m.
+935,flightarrival,UA-2906-PHL-MCO,3:50 p.m.,4:46 p.m.,6:23 p.m.,6:36 p.m.
+940,flightarrival,AA-400-DFW-JFK,10:40 a.m.,11:02 a.m.,2:59 p.m.,2:52 p.m.
+958,flightarrival,AA-4277-CVG-JFK,12:10 p.m.,12:11 p.m.,2:15 p.m.,1:40 p.m.
+1026,travelocity,CO-1694-LAX-IAH,7:15 p.m.,Contact Airline,Dec 02 12:21 a.m.,Dec 02 Contact Airline
+1028,travelocity,CO-1193-EWR-MCO,9:15 a.m.,9:14 a.m.,12:18 p.m.,12:09 p.m.
+1041,travelocity,AA-431-MIA-SFO,8:35 a.m.,8:31 a.m.,11:50 a.m.,11:44 a.m.
+1067,travelocity,AA-404-MIA-MCO,6:45 a.m.,6:41 a.m.,7:45 a.m.,7:40 a.m.
+1071,foxbusiness,AA-3859-IAH-ORD,7:10 a.m.,7:16 a.m.,9:40 a.m.,9:22 a.m.
+1137,foxbusiness,UA-3373-IAD-PHL,,8:37 a.m.,,9:13 a.m.
+1170,foxbusiness,AA-222-LAX-BOS,7:10 a.m.,7:32 a.m.,3:30 p.m.,3:14 p.m.
+1186,usatoday,AA-3756-ORD-SLC,12:15 p.m.,12:42 p.m.,2:45 p.m.,2:52 p.m.
+1246,myrateplan,CO-1561-PHX-IAH,8:05 a.m.,,11:35 a.m.,
+1308,myrateplan,AA-2957-DFW-CVG,,8:04 a.m.,,10:58 a.m.
+1356,orbitz,UA-854-SFO-IAH,7:53aDec 1,7:49aDec 1,1:39 p.m.,1:30 p.m.
+1359,orbitz,UA-257-JFK-SFO,2:46 p.m.,2:42 p.m.,6:15 p.m.,5:42 p.m.
+1406,orbitz,UA-37-EDI-EWR,9:05aDec 1,8:52aDec 1,11:53aDec 1,12:09 p.m.
+1439,CO,CO-1090-BOS-IAH,9:45 a.m.,10:19 a.m.,1:16 p.m.,1:19 p.m.
+1447,ifly,AA-3804-PHL-ORD,2:35 p.m.,2:44 p.m.,4:05 p.m.,3:43 p.m.
+1463,ifly,AA-3786-IAH-ORD,4:00 p.m.,4:12 p.m.,6:40 p.m.,6:15 p.m.
+1471,ifly,AA-3468-CVG-MIA,7:00 a.m.,7:25 a.m.,9:55 a.m.,9:45 a.m.
+1504,flytecomm,AA-616-DFW-DTW,,10:11 a.m.,,1:11 p.m.
+1517,flytecomm,CO-1088-CLE-IAH,8:40 a.m.,,10:54 a.m.,
+1560,flytecomm,UA-828-SFO-ORD,11:08 p.m.,,12/2/11 5:11 a.m.,
+1594,mytripandmore,AA-204-LAX-MCO,11:25 p.m.,,6:55aDec 2,
+1611,mytripandmore,AA-3842-MSP-ORD,6:00aDec 1,5:59aDec 1,7:30aDec 1,7:51aDec 1
+1643,ord,AA-1221-MCO-ORD,11/30 8:00 p.m.,,11/30 9:45 p.m.,
+1644,ord,UA-938-DEN-ORD,11/30 4:16 p.m.,,11/30 7:35 p.m.,
+1667,wunderground,AA-204-LAX-MCO,11:25 p.m.,11:57 p.m.,6:30 a.m.,6:55 a.m.
+1684,wunderground,UA-257-JFK-SFO,2:30 p.m.,2:42 p.m.,5:40 p.m.,5:27 p.m.
+1705,wunderground,UA-37-EWR-MCO,1:29 p.m.,2:01 p.m.,3:55 p.m.,4:06 p.m.
+1712,wunderground,UA-828-SFO-ORD,11:08 p.m.,11:35 p.m.,5:08 a.m.,5:21 a.m.
+1729,ua,UA-3925-IAD-ORF,8:41 a.m.,8:42 a.m.,9:54 a.m.,9:43 a.m.
+1731,ua,UA-5487-SFO-MRY,10:39 a.m.,10:33 a.m.,11:19 a.m.,11:21 a.m.
+1737,ua,UA-3515-IAD-MSP,8:15 a.m.,8:12 a.m.,10:06 a.m.,9:56 a.m.
+1777,flylouisville,AA-3468-CVG-MIA,7:00 a.m.,7:25 a.m.,9:55 a.m.,9:45 a.m.
+1811,flylouisville,UA-938-DEN-ORD,,4:15 p.m.,,7:36 p.m.
+1817,flylouisville,AA-3756-ORD-SLC,12:15 p.m.,12:41 p.m.,2:45 p.m.,2:50 p.m.
+1819,flylouisville,AA-1522-SFO-ORD,11:55 p.m.,,5:50 a.m.  Fri 02-Dec-2011,
+1832,flylouisville,UA-2704-DTW-PHX,,11:15 a.m.,,2:00 p.m.
+1838,flylouisville,AA-1917-JFK-MCO,2:55 p.m.,3:27 p.m.,5:55 p.m.,5:43 p.m.
+1899,quicktrip,AA-4330-CVG-ORD,3:35 p.m.,3:36 p.m.,4:00 p.m.,3:33 p.m.
+1903,quicktrip,AA-3-JFK-LAX,12:00 p.m.,12:11 p.m.,3:15 p.m.,3:16 p.m.
+1911,quicktrip,UA-2906-PHL-MCO,3:50 p.m.,4:28 p.m.,6:23 p.m.,6:38 p.m.
+1929,quicktrip,UA-828-SFO-ORD,11:08 p.m.,,5:11 a.m.,
+1967,allegiantair,AA-616-DFW-DTW,9:05 a.m.,10:11 a.m.,12:35 p.m.,1:18 p.m.
+1987,allegiantair,UA-2945-PHL-CLT,12:00 p.m.,12:08 p.m.,1:45 p.m.,1:14 p.m.
+1990,allegiantair,AA-2050-ORD-MIA,10:40 a.m.,11:06 a.m.,2:45 p.m.,2:46 p.m.
+2081,businesstravellogue,AA-1664-MIA-ATL,10:15 a.m.,10:18 a.m.,12:10 p.m.,11:56 a.m.
+2109,businesstravellogue,AA-3756-ORD-SLC,12:15 p.m.,12:41 p.m.,2:45 p.m.,2:50 p.m.
+2130,businesstravellogue,AA-1917-JFK-MCO,2:55 p.m.,3:27 p.m.,5:55 p.m.,5:43 p.m.
+2200,gofox,AA-4307-ORD-DTW,6:45 p.m.,6:56 p.m.,9:10 p.m.,8:43 p.m.
+2240,gofox,AA-789-ORD-DEN,1:05 p.m.,1:20 p.m.,2:35 p.m.,3:01 p.m.
+2241,gofox,AA-415-BOS-ORD,,8:56 a.m.,,10:10 a.m.
+2249,gofox,UA-3099-PHX-PHL,11:55 a.m.,11:55 a.m.,6:17 p.m.,6:17 p.m.
+2264,flightaware,AA-3468-CVG-MIA,7:00 a.m.,7:25 a.m.,9:45 a.m.,9:29 a.m.
+2277,flightaware,UA-382-IAD-LAX,12:30 p.m.,12:56 p.m.,2:48 p.m.,3:07 p.m.
+2302,flightaware,AA-2312-DFW-DTW,8:25 p.m.,8:29 p.m.,11:31 p.m.,11:35 p.m.
+2322,world-flight-tracker,AA-3859-IAH-ORD,7:10 a.m.,7:16 a.m.,9:40 a.m.,9:32 a.m.
+2337,world-flight-tracker,AA-2957-DFW-CVG,7:55 a.m.,8:04 a.m.,11:05 a.m.,11:01 a.m.
