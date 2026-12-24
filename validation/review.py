@@ -1,72 +1,139 @@
-"""Bind reviewer-authored verdicts to exact run, row and column positions."""
+"""Validate a reviewer's binary judgments without invoking a model or editing any CSV."""
 
 import argparse
 from collections import Counter
 from pathlib import Path
 
-from common import read, check, save
+from common import check, read, save
+from review_inputs import collect, load_samples
+
+VERSION = "binary-review/1"
 
 
-def identity(row):
-    return row["run_key"], row["sample_row"], row["column"]
+def template(subjects):
+    return dict(
+        version=VERSION,
+        **{
+            name: [dict(item, verdict=None, reason="") for item in items]
+            for name, items in subjects.items()
+        },
+        text_proposals=[],
+        additional=[],
+    )
 
 
-def review(data, decisions):
-    cells = [cell for run in data for cell in run["cells"]]
-    keys = {identity(cell) for cell in cells}
-    check(len(keys) == len(cells), "duplicate cell")
-    assigned = {}
-    for item in decisions:
-        key = identity(item)
-        check(key not in assigned and key in keys, f"duplicate or unknown cell {key}")
-        check(item["verdict"] in ("인정", "유지", "보류", "기각"), "unknown verdict")
-        check(isinstance(item["reason"], str) and item["reason"].strip(), "no explanation")
+def decision(row):
+    check(row.get("verdict") in ("승인", "거부"), "expected 승인 or 거부")
+    check(isinstance(row.get("reason"), str) and row["reason"].strip(), "missing reason")
+
+
+def review(subjects, decisions, samples):
+    expected = template(subjects)
+    check(
+        set(decisions) == set(expected) and decisions["version"] == VERSION, "wrong review schema"
+    )
+    for section, originals in subjects.items():
+        entries = decisions[section]
         check(
-            (
-                isinstance(item["alternative"], str)
-                if item["verdict"] == "인정"
-                else item["alternative"] is None
-            ),
-            "invalid alternative",
+            isinstance(entries, list) and len(entries) == len(originals),
+            f"{section}: count mismatch",
         )
-        assigned[key] = item
-    check(keys == assigned.keys(), f"incomplete review, {len(keys-assigned.keys())} missing")
-    result = []
-    for cell in cells:
-        d = assigned[identity(cell)]
+        for i, (item, row) in enumerate(zip(originals, entries), 1):
+            check(
+                set(row) == set(item) | {"verdict", "reason"}, f"{section}/{i}: unexpected fields"
+            )
+            decision(row)
+            check(
+                all(row[k] == v and type(row[k]) is type(v) for k, v in item.items()),
+                f"{section}/{i}: changed evidence, order or position",
+            )
+    patterns = {p["pattern"]: p for p in subjects["patterns"]}
+    seen = set()
+    for row in decisions["text_proposals"]:
         check(
-            d["original"] == cell["original"] and d["final"] == cell["final"],
-            "review no longer matches input or agent output",
+            set(row) == {"pattern", "sample_row", "quote", "value", "verdict", "reason"},
+            "unexpected textual proposal fields",
         )
-        check(d["verdict"] != "인정" or d["alternative"] != cell["original"], "unchanged alternative")
-        result.append(
-            dict(cell, verdict=d["verdict"], alternative=d["alternative"], reason=d["reason"])
+        decision(row)
+        p = patterns.get(row["pattern"])
+        check(
+            p and type(row["sample_row"]) is int and row["sample_row"] in p["rows"],
+            "unknown textual proposal target",
         )
-    return result
+        quote, value = row["quote"], row["value"]
+        check(
+            isinstance(quote, str) and quote.strip() and quote in p["explanation"],
+            "proposal must quote the actual model explanation",
+        )
+        check(isinstance(value, str) and value.strip() and value in quote, "unquoted suggestion")
+        key = (p["pattern"], row["sample_row"], value)
+        check(key not in seen, "duplicate textual proposal")
+        seen.add(key)
+
+    # Never count a rule-only hit or an alternative diagnosis as a wholly unseen cell.
+    additions = []
+    seen = set()
+    for row in decisions["additional"]:
+        check(
+            set(row) == {"dataset", "sample_row", "column", "original", "kind", "reason"},
+            "unexpected additional finding fields",
+        )
+        d, i, j = row["dataset"], row["sample_row"], row["column"]
+        check(
+            type(i) is int and type(j) is int and (i, j) in samples.get(d, {}), "invalid position"
+        )
+        loc = samples[d][i, j]
+        check(
+            (d, i, j) not in seen and loc["original"] == row["original"],
+            "duplicate or stale finding",
+        )
+        seen.add((d, i, j))
+        check(
+            all(isinstance(row[k], str) and row[k].strip() for k in ("reason", "kind")),
+            "missing additional finding explanation",
+        )
+
+        def matches(c):
+            return (c["dataset"], c["sample_row"], c["column"]) == (d, i, j)
+
+        direct = sorted(c["scenario"] for c in subjects["cells"] if matches(c))
+        rules = sorted(
+            f"{c['scenario']}/{c['rule_id']}/{c['test']}" for c in subjects["hits"] if matches(c)
+        )
+        additions.append(
+            dict(
+                loc,
+                **row,
+                direct=direct,
+                rules=rules,
+                coverage="direct" if direct else "rule_only" if rules else "neither",
+            )
+        )
+    return dict(decisions, additional=additions)
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit", type=Path)
     parser.add_argument(
-        "--decisions", type=Path, help="Completed JSON verdicts. Omit to produce a blank template."
+        "--runs", required=True, type=Path, help="Run directory containing runs/exp…"
+    )
+    parser.add_argument(
+        "--decisions", type=Path, help="Completed template. Omit to create a blank one."
     )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    data = read(args.audit)
-    if args.decisions:
-        reviewed = review(data, read(args.decisions))
-        for run in data:
-            key = run["summary"]["run_key"]
-            print(key, dict(Counter(row["verdict"] for row in reviewed if row["run_key"] == key)))
-        save(args.output, reviewed)
-    else:
-        fields = ("run_key", "sample_row", "column", "original", "final")
-        save(
-            args.output,
-            [
-                dict({name: c[name] for name in fields}, verdict=None, alternative=None, reason="")
-                for run in data
-                for c in run["cells"]
-            ],
-        )
+    samples = load_samples()
+    subjects = collect(read(args.audit), args.runs, samples)
+    if not args.decisions:
+        save(args.output, template(subjects))
+        return
+    result = review(subjects, read(args.decisions), samples)
+    for section in (*subjects, "text_proposals", "additional"):
+        field = "coverage" if section == "additional" else "verdict"
+        print(section, len(result[section]), dict(Counter(r[field] for r in result[section])))
+    save(args.output, result)
+
+
+if __name__ == "__main__":
+    main()

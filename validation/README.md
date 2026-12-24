@@ -49,21 +49,44 @@ caffeinate -i python -B validation/run.py start --output validation/outputs/run
 - 전체 시간 제한은 없다. 최대 25행씩 검토하고 모델 응답 대기는 한 번에 300초, 호출은 파일당 200회까지다. 종료 코드 0은 완료, 10은 부분 완료다.
 - 각 `runs/exp…/agent/output/`에는 `repaired.csv`, `issues.json`, `trace.jsonl`이 있다. `stderr.log`에는 원본 셀, 시스템 메시지, 사용자 요청, 모델 응답과 거부 사유가 포함될 수 있다. 검증 후 서버 터미널에서 Ctrl+C를 눌러 종료한다.
 
-## 산출물 검사와 원문 판정
+## 저장된 응답으로 사후 검토하기
+
+이미 실행한 결과가 있으면 여기서 시작한다. 아래 명령은 Qwen이나 Astra를 호출하지 않는다. `verify.py`와 `review.py`는 저장된 산출물만 읽으며 입력 CSV를 수정하지 않는다. 원래 실행 폴더와 저장된 상세 메시지가 필요하다. 출력은 매번 새 경로에 작성한다.
 
 ```bash
 python -B validation/verify.py validation/outputs/run --save validation/outputs/audit
 python -B validation/review.py validation/outputs/audit/audit.json \
-  --output validation/outputs/decisions.json
+  --runs validation/outputs/run --output validation/outputs/decisions.json
 ```
 
-검사기는 저장된 CSV와 JSON만 읽는다. 실제 변경과 패치, 스키마, 원문 근거, 요청 해시, 모델에 전달한 셀과 검토 범위, 실행별 호출·토큰 사용량을 점검한다. 진행 중에는 `--partial`로 종료 기록이 있는 시행만 확인할 수 있다.
+첫 명령은 입력·요청·출력의 일치, 실제 변경과 패치, JSON 스키마, 근거와 검토 범위, 호출·토큰을 확인한다. 진행 중인 실험은 `--partial`로 일부만 점검할 수 있다. 두 번째 명령은 12회 전체의 감사 결과와 실행 폴더를 대조하고 `binary-review/1` 판정 양식을 만든다. `--runs`는 `runs/exp…` 폴더들의 상위 실험 폴더다.
 
-`cells.csv`에서 원문, 모델 설명과 실제 결과를 확인하고 `decisions.json`에 검토자의 판정을 기록한다. 행·열 번호는 헤더를 빼고 1부터 센다. `verdict`는 인정·유지·보류·기각 중 하나, `reason`은 판단 근거다. 인정한 경우에만 `alternative`에 구체적인 대체 문자열을 쓴다. 그 외에는 JSON의 `null`을 유지한다. 다음 명령은 판정 누락·중복과 위치·원문 불일치를 검사한다.
+### Astra가 작성할 판정
+
+검토자는 표본 원문과 저장된 모델 답변을 직접 읽고 판단한다. 검토 도구는 판정의 누락, 출처, 좌표, 중복과 집계를 확인한다. 정답 파일을 읽거나 검토자를 대신해 의미를 판정하지 않는다. 행·열은 헤더를 제외하고 1부터 센다.
+
+기존 배열의 순서와 근거 필드를 보존한다. 각 항목의 `verdict`에는 **승인** 또는 **거부**, `reason`에는 해당 판단의 구체적인 근거를 쓴다. 판정마다 서로 다른 질문에 답한다.
+
+| 배열 | 판단할 내용 |
+|---|---|
+| `patterns` | 유효한 묶음 응답에서 제시한 패턴이 원문에 있는가. 식별자는 실행 ID, 호출 번호, 응답 내 지적 순번을 연결한다. |
+| `cells` | 실제 지목한 셀에 그 설명이 적용되는가. 실행·행·열이 같으면 한 건으로 세고 연결된 패턴을 모두 검토한다. |
+| `rules` | 제안한 검사가 해당 열에 적합한가. 같은 실행에서 동일한 검사와 열의 조합은 한 번만 세고 제안한 호출 번호를 보존한다. |
+| `hits` | 제안한 규칙에 걸린 개별 값이 실제로 문제인가. 내장 일반 규칙과 모델의 직접 지목은 이 집계에서 제외한다. |
+| `proposals` | 산출물에 기록된 구체적인 수정값이 합당한가. 결정적 처리로 생성될 수도 있어 모델의 직접 제안으로 간주하지 않는다. 값이 없으면 빈 배열이다. |
+
+다음 두 배열에는 검토자가 필요에 따라 기록을 추가한다.
+
+- `text_proposals`에는 응답 문장에서 특정 교체값을 확인했을 때만 `pattern`, `sample_row`, `quote`(설명 원문 인용), `value`(인용 안의 대체 문자열), `verdict`, `reason`을 넣는다. 형식 예시만으로 대체값을 만들지 않는다. 코드가 인용과 대상 행을 확인하며, 해당 문장이 수정 의도를 나타내는지는 검토자가 판단한다.
+- `additional`에는 검토자가 별도로 찾은 위치마다 `dataset`, `sample_row`, `column`, `original`, `kind`(유형), `reason`을 쓴다. 동일 좌표의 여러 증상은 한 근거에 함께 쓴다. 결과의 `direct`와 `rules`에 해당 위치를 지목한 조건과 규칙이 붙는다. `coverage`는 네 조건을 합쳐 직접 지목이 있으면 `direct`, 규칙만 걸리면 `rule_only`, 둘 다 없으면 `neither`이다. 같은 위치를 다른 이유로 지목한 경우에도 위치만으로 새로 발견한 셀로 세지 않는다.
+
+### 판정 검증과 집계
 
 ```bash
 python -B validation/review.py validation/outputs/audit/audit.json \
-  --decisions validation/outputs/decisions.json --output validation/outputs/review.json
+  --runs validation/outputs/run --decisions validation/outputs/decisions.json \
+  --output validation/outputs/review.json
+python -B validation/test_review.py
 ```
 
-검토자가 인정한 정리안과 실제 에이전트가 적용한 수정은 별도로 집계한다. 결과와 로그, 검토자별 판정은 저장소에 포함하지 않는다.
+판정 양식과 로그는 로컬에 보관한다. 에이전트가 값을 변경했는지는 `verify.py`의 실제 변경 집계에서 따로 확인한다. 판정을 승인해도 패치가 실행되지는 않는다. 예전 4분류 판정 파일을 새 양식에 자동 변환하지 않는다.
