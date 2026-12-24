@@ -1,0 +1,1765 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run": {
+      "$ref": "#/$defs/Run"
+    },
+    "input_table": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/InputTable"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequestSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "spec"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "csv_filename": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[^/\\\\]+\\.csv$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "csv_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "csv_filename",
+        "csv_digest"
+      ],
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "minItems": 0
+    },
+    "patches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Patch"
+      },
+      "minItems": 0
+    },
+    "net_changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NetChange"
+      },
+      "minItems": 0
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Coverage"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "execution_summary": {
+      "$ref": "#/$defs/ExecutionSummary"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Diagnostic"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "run",
+    "input_table",
+    "request",
+    "output",
+    "issues",
+    "evidence",
+    "patches",
+    "net_changes",
+    "coverage",
+    "execution_summary",
+    "diagnostics"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CSV repair agent exported result v1.0.0",
+  "$defs": {
+    "CellRef": {
+      "type": "object",
+      "properties": {
+        "row_id": {
+          "type": "string",
+          "pattern": "^r[0-9]{6,}$"
+        },
+        "column_id": {
+          "type": "string",
+          "pattern": "^c[0-9]{4,}$"
+        }
+      },
+      "required": [
+        "row_id",
+        "column_id"
+      ],
+      "additionalProperties": false
+    },
+    "Span": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "RequestItem": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "span": {
+          "$ref": "#/$defs/Span"
+        },
+        "target_column_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_status": {
+          "type": "string",
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "unsupported"
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "row_filters": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "target_format": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "options": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "options"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "value_mapping": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from_value": {
+                    "type": "string"
+                  },
+                  "to_value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "from_value",
+                  "to_value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "preserve": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "row_filters",
+            "target_format",
+            "value_mapping",
+            "preserve"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "item_id",
+        "span",
+        "target_column_ids",
+        "interpretation",
+        "binding_status",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "RequestSpec": {
+      "type": "object",
+      "properties": {
+        "intent": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "detect",
+              "repair"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "directives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequestItem"
+          },
+          "minItems": 0
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequestItem"
+          },
+          "minItems": 0
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequestItem"
+          },
+          "minItems": 0
+        },
+        "unresolved_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RequestItem"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "intent",
+        "directives",
+        "hypotheses",
+        "constraints",
+        "unresolved_items"
+      ],
+      "additionalProperties": false
+    },
+    "Column": {
+      "type": "object",
+      "properties": {
+        "column_id": {
+          "type": "string",
+          "pattern": "^c[0-9]{4,}$"
+        },
+        "column_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "original_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "column_id",
+        "column_index",
+        "original_name"
+      ],
+      "additionalProperties": false
+    },
+    "Dialect": {
+      "type": "object",
+      "properties": {
+        "delimiter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        "quotechar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        "doublequote": {
+          "type": "boolean"
+        },
+        "escapechar": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "delimiter",
+        "quotechar",
+        "doublequote",
+        "escapechar"
+      ],
+      "additionalProperties": false
+    },
+    "InputTable": {
+      "type": "object",
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "encoding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dialect": {
+          "$ref": "#/$defs/Dialect"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "minItems": 1
+        },
+        "data_row_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "file_name",
+        "input_digest",
+        "encoding",
+        "dialect",
+        "columns",
+        "data_row_count"
+      ],
+      "additionalProperties": false
+    },
+    "ModelMetadata": {
+      "type": "object",
+      "properties": {
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "model_id",
+        "adapter",
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "Run": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "partial",
+            "failed"
+          ]
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "stop_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "$ref": "#/$defs/ModelMetadata"
+        }
+      },
+      "required": [
+        "run_id",
+        "status",
+        "started_at",
+        "finished_at",
+        "stop_reason",
+        "model"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationResult": {
+      "type": "object",
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "passed",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "PatchChange": {
+      "type": "object",
+      "properties": {
+        "cell": {
+          "$ref": "#/$defs/CellRef"
+        },
+        "expected_before": {
+          "type": "string"
+        },
+        "proposed_after": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cell",
+        "expected_before",
+        "proposed_after"
+      ],
+      "additionalProperties": false
+    },
+    "PatchEvent": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "validated",
+            "rejected",
+            "applied",
+            "reverted"
+          ]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dataset_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "timestamp",
+        "dataset_version",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "Patch": {
+      "type": "object",
+      "properties": {
+        "patch_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "expected_dataset_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PatchChange"
+          },
+          "minItems": 1
+        },
+        "issue_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "validated",
+            "rejected",
+            "applied",
+            "reverted"
+          ]
+        },
+        "validation_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValidationResult"
+          },
+          "minItems": 0
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PatchEvent"
+          },
+          "minItems": 1
+        },
+        "operation_type": {
+          "type": "string",
+          "enum": [
+            "explicit_mapping",
+            "trim_outer_whitespace",
+            "normalize_case",
+            "normalize_number",
+            "copy_from_original",
+            "split_fields",
+            "replace_literal"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "patch_id",
+        "expected_dataset_version",
+        "changes",
+        "issue_ids",
+        "evidence_ids",
+        "status",
+        "validation_results",
+        "events",
+        "operation_type",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "CellOutcome": {
+      "type": "object",
+      "properties": {
+        "cell": {
+          "$ref": "#/$defs/CellRef"
+        },
+        "original_value": {
+          "type": "string"
+        },
+        "proposed_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final_value": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "applied",
+            "unresolved",
+            "unchanged"
+          ]
+        },
+        "patch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "cell",
+        "original_value",
+        "proposed_value",
+        "final_value",
+        "resolution",
+        "patch_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Issue": {
+      "type": "object",
+      "properties": {
+        "issue_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "cell",
+            "group"
+          ]
+        },
+        "error_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detection_status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "suspected",
+            "dismissed"
+          ]
+        },
+        "related_cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CellRef"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "localized_error_cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CellRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "detection_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "repair_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "repair_status": {
+          "type": "string",
+          "enum": [
+            "applied",
+            "partially_applied",
+            "unresolved",
+            "not_attempted",
+            "not_applicable"
+          ]
+        },
+        "cell_outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CellOutcome"
+          },
+          "minItems": 0
+        },
+        "decision_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unresolved_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_patch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "issue_id",
+        "scope",
+        "error_type",
+        "detection_status",
+        "related_cells",
+        "localized_error_cells",
+        "detection_evidence_ids",
+        "repair_evidence_ids",
+        "repair_status",
+        "cell_outcomes",
+        "decision_reason",
+        "unresolved_reason",
+        "linked_patch_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "cell"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "related_cells": {
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "group"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "related_cells": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "repair_status": {
+                "enum": [
+                  "applied",
+                  "partially_applied"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "detection_status": {
+                "const": "confirmed"
+              },
+              "linked_patch_ids": {
+                "minItems": 1
+              },
+              "repair_evidence_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "detection_status": {
+                "const": "dismissed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "repair_status": {
+                "const": "not_applicable"
+              },
+              "localized_error_cells": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "repair_status": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "detection_status": {
+                "const": "dismissed"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NetChange": {
+      "type": "object",
+      "properties": {
+        "cell": {
+          "$ref": "#/$defs/CellRef"
+        },
+        "original_value": {
+          "type": "string"
+        },
+        "final_value": {
+          "type": "string"
+        },
+        "patch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "issue_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "cell",
+        "original_value",
+        "final_value",
+        "patch_ids",
+        "issue_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Producer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "tool",
+            "controller",
+            "model"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "RuleSpec": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "required_value",
+            "parseable_number",
+            "allowed_values",
+            "pattern_match",
+            "numeric_range",
+            "representation_consistency",
+            "same_key_consistency",
+            "cross_column_relation",
+            "rare_value_candidate"
+          ]
+        },
+        "column_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "user_instruction",
+            "builtin_general",
+            "model_hypothesis"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "hypothesis",
+            "validated",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "rule_id",
+        "template",
+        "column_ids",
+        "parameters",
+        "filters",
+        "origin",
+        "evidence_ids",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            },
+            "kind": {
+              "const": "user_span"
+            },
+            "snapshot_version": {
+              "const": 0
+            },
+            "producer": {
+              "$ref": "#/$defs/Producer"
+            },
+            "payload": {
+              "$ref": "#/$defs/Span"
+            }
+          },
+          "required": [
+            "evidence_id",
+            "kind",
+            "snapshot_version",
+            "producer",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            },
+            "kind": {
+              "const": "original_cell"
+            },
+            "snapshot_version": {
+              "const": 0
+            },
+            "producer": {
+              "$ref": "#/$defs/Producer"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "cell": {
+                  "$ref": "#/$defs/CellRef"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cell",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "evidence_id",
+            "kind",
+            "snapshot_version",
+            "producer",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            },
+            "kind": {
+              "const": "aggregate"
+            },
+            "snapshot_version": {
+              "const": 0
+            },
+            "producer": {
+              "$ref": "#/$defs/Producer"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "enum": [
+                    "value_counts",
+                    "group_value_counts",
+                    "number_stats",
+                    "format_counts"
+                  ]
+                },
+                "query": {
+                  "type": "object"
+                },
+                "result": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "operation",
+                "query",
+                "result"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "evidence_id",
+            "kind",
+            "snapshot_version",
+            "producer",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            },
+            "kind": {
+              "const": "rule_result"
+            },
+            "snapshot_version": {
+              "const": 0
+            },
+            "producer": {
+              "$ref": "#/$defs/Producer"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "rule_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                },
+                "rule_spec": {
+                  "$ref": "#/$defs/RuleSpec"
+                },
+                "subject_cells": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/CellRef"
+                  },
+                  "minItems": 0,
+                  "uniqueItems": true
+                },
+                "result": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "rule_id",
+                "rule_spec",
+                "subject_cells",
+                "result"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "evidence_id",
+            "kind",
+            "snapshot_version",
+            "producer",
+            "payload"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            },
+            "kind": {
+              "const": "model_prior"
+            },
+            "snapshot_version": {
+              "const": 0
+            },
+            "producer": {
+              "$ref": "#/$defs/Producer"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verified": {
+                  "const": false
+                }
+              },
+              "required": [
+                "claim",
+                "model_id",
+                "verified"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "evidence_id",
+            "kind",
+            "snapshot_version",
+            "producer",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "RuleRun": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "row_ranges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 0
+        },
+        "column_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "partial",
+            "failed"
+          ]
+        },
+        "checked_cell_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "rule_id",
+        "row_ranges",
+        "column_ids",
+        "status",
+        "checked_cell_count"
+      ],
+      "additionalProperties": false
+    },
+    "ModelBatch": {
+      "type": "object",
+      "properties": {
+        "batch_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "row_ranges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 0
+        },
+        "column_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "truncated_cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CellRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "response_valid": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "partial",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "batch_id",
+        "row_ranges",
+        "column_ids",
+        "truncated_cells",
+        "response_valid",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "response_valid": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Coverage": {
+      "type": "object",
+      "properties": {
+        "rule_runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleRun"
+          },
+          "minItems": 0
+        },
+        "model_batches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ModelBatch"
+          },
+          "minItems": 0
+        },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "total_cells": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rule_checked_unique_cells": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "model_presented_unique_cells": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "model_reviewed_unique_cells": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "model_unreviewed_unique_cells": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "total_cells",
+            "rule_checked_unique_cells",
+            "model_presented_unique_cells",
+            "model_reviewed_unique_cells",
+            "model_unreviewed_unique_cells"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "rule_runs",
+        "model_batches",
+        "totals"
+      ],
+      "additionalProperties": false
+    },
+    "ExecutionSummary": {
+      "type": "object",
+      "properties": {
+        "llm_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "elapsed_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "issue_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applied_cell_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_issue_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "suspected_issue_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "llm_calls",
+        "tool_calls",
+        "input_tokens",
+        "output_tokens",
+        "elapsed_seconds",
+        "issue_count",
+        "applied_cell_changes",
+        "unresolved_issue_count",
+        "suspected_issue_count"
+      ],
+      "additionalProperties": false
+    },
+    "Diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "load",
+            "request",
+            "profile",
+            "detect",
+            "investigate",
+            "repair",
+            "export"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code",
+        "phase",
+        "severity",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Dataset-agnostic exported result. Structural validation must be followed by reference, coordinate, CSV-diff, patch and coverage integrity checks.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "partial"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "input_table": {
+            "$ref": "#/$defs/InputTable"
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "csv_filename": {
+                "type": "string",
+                "pattern": "^[^/\\\\]+\\.csv$"
+              },
+              "csv_digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "csv_filename",
+              "csv_digest"
+            ],
+            "additionalProperties": false
+          },
+          "coverage": {
+            "$ref": "#/$defs/Coverage"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "input_table": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "input_table": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "$ref": "#/$defs/Coverage"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "output": {
+            "type": "object",
+            "properties": {
+              "csv_filename": {
+                "const": null
+              },
+              "csv_digest": {
+                "const": null
+              }
+            },
+            "required": [
+              "csv_filename",
+              "csv_digest"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}
